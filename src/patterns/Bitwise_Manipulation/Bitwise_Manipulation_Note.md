@@ -138,3 +138,12 @@ Xóa bit 1 cuối cùng  Trích xuất bit 1     Kiểm tra số lẻ
   2. **Brian Kernighan State Transition:** $\text{dp}[i] = \text{dp}[i \ \& \ (i - 1)] + 1$. Phép xóa bit 1 thấp nhất đưa về trạng thái đã giải xong nhỏ hơn $i$.
 - **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
 
+### LeetCode 268 - Missing Number (Easy - Tìm Số Thiếu Trong Dãy)
+- **Đề bài:** Cho mảng `nums` chứa $n$ số phân biệt trong khoảng $[0, n]$, tìm số duy nhất bị thiếu.
+- **Bản chất toán học & Cơ chế triệt tiêu XOR:**
+  - Áp dụng tính giao hoán, kết hợp và tự triệt tiêu $x \oplus x = 0$:
+    $$\text{missing} = n \oplus \left(\bigoplus_{i=0}^{n-1} i \oplus \text{nums}[i]\right)$$
+  - Miễn nhiễm hoàn toàn với lỗi tràn số nguyên 32-bit (Integer Overflow) thường gặp ở công thức Gauss $\frac{n(n+1)}{2}$.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+
