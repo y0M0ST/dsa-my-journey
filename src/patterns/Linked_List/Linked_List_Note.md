@@ -181,3 +181,9 @@ Sau bước 1:  null ◄── [1]       [2] ──► [3] ──► null
   1. **Dummy Head Sentinel:** Khử triệt để edge case xóa node `head` đầu tiên mà không cần `if/else`.
   2. **Two Pointers Runner Gap ($n + 1$ steps):** Cho `fast` đi trước $n + 1$ bước, khi `fast` chạm `null`, `slow` đứng ngay trước node cần xóa. Duyệt đúng 1 lượt $O(L)$ thời gian, $O(1)$ bộ nhớ.
 - **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+### LeetCode 142 - Linked List Cycle II (Medium - Tìm Node Bắt Đầu Chu Trình)
+- **Đề bài:** Cho danh sách liên kết, tìm node chính xác nơi chu trình bắt đầu. Nếu không có chu trình, trả về `null`. CẤM sửa đổi danh sách.
+- **Chứng minh toán học:** $a = (n - 1)C + c$. Khi Rùa và Thỏ gặp nhau tại Meeting Point, reset con trỏ `entry = head` và giữ nguyên `slow` tại điểm gặp. Cả hai cùng bước 1 bước mỗi lượt sẽ chạm nhau chính xác tại Entrance sau $a$ bước!
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
