@@ -187,3 +187,13 @@ Sau bước 1:  null ◄── [1]       [2] ──► [3] ──► null
 - **Chứng minh toán học:** $a = (n - 1)C + c$. Khi Rùa và Thỏ gặp nhau tại Meeting Point, reset con trỏ `entry = head` và giữ nguyên `slow` tại điểm gặp. Cả hai cùng bước 1 bước mỗi lượt sẽ chạm nhau chính xác tại Entrance sau $a$ bước!
 - **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
 
+---
+
+## 6. KIẾN TRÚC MÃ NGUỒN VÀ TIỆN ÍCH DỮ LIỆU CHUẨN HÓA
+
+Nhằm tuân thủ nguyên lý **DRY (Don't Repeat Yourself)** và đảm bảo an toàn bộ nhớ trong môi trường thử nghiệm:
+1. **Module hóa `ListNode` trung tâm:** Tất cả các bài toán Linked List sử dụng chung cấu trúc dữ liệu từ `src/data_structures/linked_list/ListNode.ts`.
+2. **Cơ chế Cycle Protection:** Hàm tiện ích `listToArray` được trang bị rào chắn bảo vệ vòng lặp vô hạn (ngắt tự động sau 100.000 bước duyệt), loại bỏ hoàn toàn nguy cơ treo test runner khi gặp chu trình.
+3. **Bộ sinh chu trình kiểm thử `createLinkedListWithCycle` & `createCycleList`:** Hỗ trợ tạo dữ liệu mẫu chính xác cho các ca kiểm thử chu trình tự thân (self-loop), chu trình ở giữa và chu trình toàn phần.
+
+
