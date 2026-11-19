@@ -1,27 +1,13 @@
 import { describe, it, expect } from 'vitest'
-import { ListNode } from '../../data_structures/linked_list/ListNode.js'
+import {
+    ListNode,
+    createLinkedListWithCycle,
+} from '../../data_structures/linked_list/ListNode.js'
 import {
     detectCycle,
     detectCycleFloyd,
     detectCycleSet,
 } from './142-linked-list-cycle-ii.js'
-
-function createLinkedListWithCycle(values: number[], pos: number): { head: ListNode | null; cycleNode: ListNode | null } {
-    if (values.length === 0) return { head: null, cycleNode: null }
-
-    const nodes: ListNode[] = values.map((val) => new ListNode(val))
-    for (let i = 0; i < nodes.length - 1; i++) {
-        nodes[i]!.next = nodes[i + 1]!
-    }
-
-    let cycleNode: ListNode | null = null
-    if (pos >= 0 && pos < nodes.length) {
-        cycleNode = nodes[pos]!
-        nodes[nodes.length - 1]!.next = cycleNode
-    }
-
-    return { head: nodes[0]!, cycleNode }
-}
 
 describe('Pattern: Linked_List -> 142-linked-list-cycle-ii', () => {
     const implementations = [

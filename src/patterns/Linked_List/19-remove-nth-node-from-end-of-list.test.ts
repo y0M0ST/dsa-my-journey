@@ -1,31 +1,14 @@
 import { describe, it, expect } from 'vitest'
-import { ListNode } from '../../data_structures/linked_list/ListNode.js'
+import {
+    ListNode,
+    arrayToList,
+    listToArray,
+} from '../../data_structures/linked_list/ListNode.js'
 import {
     removeNthFromEnd,
     removeNthFromEndTwoPointers,
     removeNthFromEndLength,
 } from './19-remove-nth-node-from-end-of-list.js'
-
-function arrayToList(arr: number[]): ListNode | null {
-    if (arr.length === 0) return null
-    const head = new ListNode(arr[0]!)
-    let cur = head
-    for (let i = 1; i < arr.length; i++) {
-        cur.next = new ListNode(arr[i]!)
-        cur = cur.next
-    }
-    return head
-}
-
-function listToArray(head: ListNode | null): number[] {
-    const res: number[] = []
-    let cur = head
-    while (cur !== null) {
-        res.push(cur.val)
-        cur = cur.next
-    }
-    return res
-}
 
 describe('Pattern: Linked_List -> 19-remove-nth-node-from-end-of-list', () => {
     const implementations = [

@@ -82,3 +82,14 @@ export function createLinkedListWithCycle(
 
     return { head: nodes[0]!, cycleNode }
 }
+
+/**
+ * Helper tiện ích trả về trực tiếp head của danh sách có chu trình.
+ * @param values Mảng giá trị các node
+ * @param pos Vị trí index node mà đuôi trỏ về (-1 nếu không có chu trình)
+ * @returns Node đầu (head) của danh sách
+ */
+export function createCycleList(values: number[], pos: number): ListNode | null {
+    return createLinkedListWithCycle(values, pos).head
+}
+
