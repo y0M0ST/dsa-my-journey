@@ -41,7 +41,8 @@ describe('Pattern: Sliding_Window -> 239-sliding-window-maximum', () => {
             nums: [4, 2, 8, 1, 3],
             k: 5,
             expected: [8],
-            description: 'Edge case: k bằng đúng độ dài mảng -> chỉ có 1 cửa sổ duy nhất trả về max toàn mảng',
+            description:
+                'Edge case: k bằng đúng độ dài mảng -> chỉ có 1 cửa sổ duy nhất trả về max toàn mảng',
         },
         {
             nums: [9, 3],

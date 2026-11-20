@@ -1,8 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import {
-    ListNode,
-    createCycleList,
-} from '../../data_structures/linked_list/ListNode.js'
+import { ListNode, createCycleList } from '../../data_structures/linked_list/ListNode.js'
 import { hasCycle, hasCycleFloyd, hasCycleSet } from './141-linked-list-cycle.js'
 
 describe('Pattern: Linked_List -> 141-linked-list-cycle', () => {

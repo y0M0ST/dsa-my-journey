@@ -155,7 +155,10 @@ describe('Pattern: Sliding_Window -> 438-find-all-anagrams-in-a-string', () => {
         },
     ]
 
-    it.each(testCases)('$description (s: "$s", p: "$p" -> expected: $expected)', ({ s, p, expected }) => {
-        expect(findAnagrams(s, p)).toEqual(expected)
-    })
+    it.each(testCases)(
+        '$description (s: "$s", p: "$p" -> expected: $expected)',
+        ({ s, p, expected }) => {
+            expect(findAnagrams(s, p)).toEqual(expected)
+        }
+    )
 })

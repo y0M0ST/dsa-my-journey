@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-    ListNode,
-    arrayToList,
-    createLinkedListWithCycle,
-    listToArray,
-} from './ListNode.js'
+import { ListNode, arrayToList, createLinkedListWithCycle, listToArray } from './ListNode.js'
 
 describe('Data Structure: ListNode Architecture and Helpers', () => {
     describe('ListNode Instantiation', () => {
@@ -33,11 +28,7 @@ describe('Data Structure: ListNode Architecture and Helpers', () => {
         })
 
         it('should correctly round-trip convert array to linked list and back', () => {
-            const cases = [
-                [1],
-                [1, 2, 3, 4, 5],
-                [-5, 0, 15, -100, 42],
-            ]
+            const cases = [[1], [1, 2, 3, 4, 5], [-5, 0, 15, -100, 42]]
 
             for (const input of cases) {
                 const list = arrayToList(input)
@@ -75,9 +66,7 @@ describe('Data Structure: ListNode Architecture and Helpers', () => {
 
         it('should throw error when listToArray encounters an infinite cycle', () => {
             const { head } = createLinkedListWithCycle([1, 2], 0)
-            expect(() => listToArray(head)).toThrow(
-                'Phát hiện chu trình lặp vô tận'
-            )
+            expect(() => listToArray(head)).toThrow('Phát hiện chu trình lặp vô tận')
         })
     })
 })

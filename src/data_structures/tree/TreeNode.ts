@@ -6,11 +6,7 @@ export class TreeNode {
     left: TreeNode | null
     right: TreeNode | null
 
-    constructor(
-        val: number = 0,
-        left: TreeNode | null = null,
-        right: TreeNode | null = null
-    ) {
+    constructor(val: number = 0, left: TreeNode | null = null, right: TreeNode | null = null) {
         this.val = val
         this.left = left
         this.right = right
@@ -172,4 +168,3 @@ export function cloneTree(root: TreeNode | null): TreeNode | null {
     if (root === null) return null
     return new TreeNode(root.val, cloneTree(root.left), cloneTree(root.right))
 }
-

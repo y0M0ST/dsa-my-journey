@@ -47,10 +47,7 @@ export function isValidBSTRecursive(root: TreeNode | null): boolean {
             return false
         }
 
-        return (
-            validate(node.left, min, node.val) &&
-            validate(node.right, node.val, max)
-        )
+        return validate(node.left, min, node.val) && validate(node.right, node.val, max)
     }
 
     return validate(root, null, null)

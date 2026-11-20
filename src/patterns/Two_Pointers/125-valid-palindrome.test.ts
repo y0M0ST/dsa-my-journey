@@ -1,9 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import {
-    isPalindrome,
-    isPalindromeTwoPointers,
-    isPalindromeRegex,
-} from './125-valid-palindrome.js'
+import { isPalindrome, isPalindromeTwoPointers, isPalindromeRegex } from './125-valid-palindrome.js'
 
 describe('Pattern: Two_Pointers -> 125-valid-palindrome', () => {
     const implementations = [

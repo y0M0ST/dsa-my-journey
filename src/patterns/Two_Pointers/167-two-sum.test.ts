@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-    twoSum,
-    twoSumBinarySearch,
-    twoSumTwoPointers,
-} from './167-two-sum.js'
+import { twoSum, twoSumBinarySearch, twoSumTwoPointers } from './167-two-sum.js'
 
 describe('Pattern: Two_Pointers -> 167-two-sum', () => {
     const implementations = [

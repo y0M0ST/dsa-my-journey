@@ -79,18 +79,21 @@ describe('Pattern: Tree_BFS_DFS -> 104-maximum-depth-of-binary-tree', () => {
     })
 
     describe('Kiểm tra tính tương đương tuyệt đối: DFS === BFS === IterativeDFS', () => {
-        it.each(testCases)('3 phương pháp cho cùng một kết quả chính xác trên $desc', ({ input }) => {
-            const root1 = arrayToTree(input)
-            const root2 = arrayToTree(input)
-            const root3 = arrayToTree(input)
+        it.each(testCases)(
+            '3 phương pháp cho cùng một kết quả chính xác trên $desc',
+            ({ input }) => {
+                const root1 = arrayToTree(input)
+                const root2 = arrayToTree(input)
+                const root3 = arrayToTree(input)
 
-            const dfsResult = maxDepthDFS(root1)
-            const bfsResult = maxDepthBFS(root2)
-            const iterativeResult = maxDepthIterativeDFS(root3)
+                const dfsResult = maxDepthDFS(root1)
+                const bfsResult = maxDepthBFS(root2)
+                const iterativeResult = maxDepthIterativeDFS(root3)
 
-            expect(dfsResult).toBe(bfsResult)
-            expect(bfsResult).toBe(iterativeResult)
-        })
+                expect(dfsResult).toBe(bfsResult)
+                expect(bfsResult).toBe(iterativeResult)
+            }
+        )
     })
 
     describe('Kiểm thử cây suy biến sâu (Deep Skewed Tree - 100 levels)', () => {
@@ -110,4 +113,3 @@ describe('Pattern: Tree_BFS_DFS -> 104-maximum-depth-of-binary-tree', () => {
         })
     })
 })
-

@@ -1,13 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import {
-    ListNode,
-    createLinkedListWithCycle,
-} from '../../data_structures/linked_list/ListNode.js'
-import {
-    detectCycle,
-    detectCycleFloyd,
-    detectCycleSet,
-} from './142-linked-list-cycle-ii.js'
+import { ListNode, createLinkedListWithCycle } from '../../data_structures/linked_list/ListNode.js'
+import { detectCycle, detectCycleFloyd, detectCycleSet } from './142-linked-list-cycle-ii.js'
 
 describe('Pattern: Linked_List -> 142-linked-list-cycle-ii', () => {
     const implementations = [

@@ -18,8 +18,14 @@ describe('Pattern: Tree_BFS_DFS -> 236-lowest-common-ancestor-of-a-binary-tree',
 
     const implementations = [
         { name: 'lowestCommonAncestor (Default)', fn: lowestCommonAncestor },
-        { name: 'lowestCommonAncestorPostOrder (Bottom-Up DFS)', fn: lowestCommonAncestorPostOrder },
-        { name: 'lowestCommonAncestorParentMap (Parent Pointers)', fn: lowestCommonAncestorParentMap },
+        {
+            name: 'lowestCommonAncestorPostOrder (Bottom-Up DFS)',
+            fn: lowestCommonAncestorPostOrder,
+        },
+        {
+            name: 'lowestCommonAncestorParentMap (Parent Pointers)',
+            fn: lowestCommonAncestorParentMap,
+        },
     ]
 
     describe.each(implementations)('$name', ({ fn }) => {

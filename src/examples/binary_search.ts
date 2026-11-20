@@ -9,23 +9,23 @@
  * Time: O(log n), Space: O(1)
  */
 export function binarySearchClassic(nums: number[], target: number): number {
-  let left = 0;
-  let right = nums.length - 1;
+    let left = 0
+    let right = nums.length - 1
 
-  while (left <= right) {
-    const mid = left + Math.floor((right - left) / 2);
-    const midVal = nums[mid]!;
+    while (left <= right) {
+        const mid = left + Math.floor((right - left) / 2)
+        const midVal = nums[mid]!
 
-    if (midVal === target) {
-      return mid;
-    } else if (midVal < target) {
-      left = mid + 1;
-    } else {
-      right = mid - 1;
+        if (midVal === target) {
+            return mid
+        } else if (midVal < target) {
+            left = mid + 1
+        } else {
+            right = mid - 1
+        }
     }
-  }
 
-  return -1;
+    return -1
 }
 
 /**
@@ -34,19 +34,19 @@ export function binarySearchClassic(nums: number[], target: number): number {
  * Time: O(log n), Space: O(1)
  */
 export function lowerBound(nums: number[], target: number): number {
-  let left = 0;
-  let right = nums.length;
+    let left = 0
+    let right = nums.length
 
-  while (left < right) {
-    const mid = left + Math.floor((right - left) / 2);
-    if (nums[mid]! >= target) {
-      right = mid; // Thu hẹp biên phải nhưng vẫn giữ mid làm ứng viên
-    } else {
-      left = mid + 1; // nums[mid] chắc chắn không thoả mãn
+    while (left < right) {
+        const mid = left + Math.floor((right - left) / 2)
+        if (nums[mid]! >= target) {
+            right = mid // Thu hẹp biên phải nhưng vẫn giữ mid làm ứng viên
+        } else {
+            left = mid + 1 // nums[mid] chắc chắn không thoả mãn
+        }
     }
-  }
 
-  return left;
+    return left
 }
 
 /**
@@ -54,19 +54,19 @@ export function lowerBound(nums: number[], target: number): number {
  * Time: O(log n), Space: O(1)
  */
 export function upperBound(nums: number[], target: number): number {
-  let left = 0;
-  let right = nums.length;
+    let left = 0
+    let right = nums.length
 
-  while (left < right) {
-    const mid = left + Math.floor((right - left) / 2);
-    if (nums[mid]! > target) {
-      right = mid;
-    } else {
-      left = mid + 1;
+    while (left < right) {
+        const mid = left + Math.floor((right - left) / 2)
+        if (nums[mid]! > target) {
+            right = mid
+        } else {
+            left = mid + 1
+        }
     }
-  }
 
-  return left;
+    return left
 }
 
 /**
@@ -74,22 +74,22 @@ export function upperBound(nums: number[], target: number): number {
  * Feasibility / Monotonic Predicate Function
  */
 export function binarySearchOnAnswer(
-  low: number,
-  high: number,
-  isFeasible: (val: number) => boolean
+    low: number,
+    high: number,
+    isFeasible: (val: number) => boolean
 ): number {
-  let result = high;
+    let result = high
 
-  while (low <= high) {
-    const mid = low + Math.floor((high - low) / 2);
+    while (low <= high) {
+        const mid = low + Math.floor((high - low) / 2)
 
-    if (isFeasible(mid)) {
-      result = mid; // Ghi nhận đáp án hợp lệ, tìm giá trị nhỏ hơn ở nửa trái
-      high = mid - 1;
-    } else {
-      low = mid + 1; // Không khả thi, phải tăng giá trị lên
+        if (isFeasible(mid)) {
+            result = mid // Ghi nhận đáp án hợp lệ, tìm giá trị nhỏ hơn ở nửa trái
+            high = mid - 1
+        } else {
+            low = mid + 1 // Không khả thi, phải tăng giá trị lên
+        }
     }
-  }
 
-  return result;
+    return result
 }

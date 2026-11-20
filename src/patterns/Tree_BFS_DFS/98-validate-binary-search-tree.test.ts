@@ -52,7 +52,23 @@ describe('Pattern: Tree_BFS_DFS -> 98-validate-binary-search-tree', () => {
         })
 
         it('xử lý cây lệch phải (Right-skewed valid BST): [1, null, 2, null, 3, null, 4]', () => {
-            const root = arrayToTree([1, null, 2, null, null, null, 3, null, null, null, null, null, null, null, 4])
+            const root = arrayToTree([
+                1,
+                null,
+                2,
+                null,
+                null,
+                null,
+                3,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                4,
+            ])
             expect(fn(root)).toBe(true)
         })
     })

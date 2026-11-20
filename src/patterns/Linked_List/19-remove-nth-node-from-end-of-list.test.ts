@@ -1,9 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import {
-    ListNode,
-    arrayToList,
-    listToArray,
-} from '../../data_structures/linked_list/ListNode.js'
+import { ListNode, arrayToList, listToArray } from '../../data_structures/linked_list/ListNode.js'
 import {
     removeNthFromEnd,
     removeNthFromEndTwoPointers,
@@ -13,7 +9,10 @@ import {
 describe('Pattern: Linked_List -> 19-remove-nth-node-from-end-of-list', () => {
     const implementations = [
         { name: 'removeNthFromEnd (Default)', fn: removeNthFromEnd },
-        { name: 'removeNthFromEndTwoPointers (One-Pass O(1) Space)', fn: removeNthFromEndTwoPointers },
+        {
+            name: 'removeNthFromEndTwoPointers (One-Pass O(1) Space)',
+            fn: removeNthFromEndTwoPointers,
+        },
         { name: 'removeNthFromEndLength (Two-Pass Baseline)', fn: removeNthFromEndLength },
     ]
 

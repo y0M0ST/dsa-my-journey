@@ -12,41 +12,41 @@
  *   - Chỉ sử dụng một số biến đếm nguyên thủy, không cấp phát bộ nhớ phụ thuộc vào kích thước mảng.
  */
 export function splitArray(nums: number[], k: number): number {
-  const n = nums.length;
-  let low = 0;
-  let high = 0;
+    const n = nums.length
+    let low = 0
+    let high = 0
 
-  // Tìm giá trị lớn nhất (cận dưới) và tổng của mảng (cận trên)
-  // Sử dụng for loop truyền thống để đạt hiệu năng tối đa trên V8 engine
-  for (let i = 0; i < n; i++) {
-    const num = nums[i]!;
-    if (num > low) low = num;
-    high += num;
-  }
-
-  // Tối ưu trường hợp biên (Early Exits):
-  // 1. Nếu k = 1: Toàn bộ mảng là 1 mảng con duy nhất -> kết quả chính là tổng cả mảng (high)
-  if (k === 1) return high;
-
-  // 2. Nếu k = n: Mỗi phần tử là một mảng con riêng biệt -> kết quả là phần tử lớn nhất (low)
-  if (k === n) return low;
-
-  // Tìm kiếm nhị phân trên không gian đáp án [low, high]
-  // Invariant: Kết quả tối ưu luôn nằm trong đoạn [low, high]
-  while (low < high) {
-    const mid = Math.floor(low + (high - low) / 2);
-
-    if (canSplit(nums, k, mid)) {
-      // mid có thể là đáp án hợp lệ, tiếp tục thu hẹp tìm kết quả nhỏ hơn ở nửa trái
-      high = mid;
-    } else {
-      // mid quá nhỏ, không thể chia thành <= k mảng con -> đáp án chắc chắn phải > mid
-      low = mid + 1;
+    // Tìm giá trị lớn nhất (cận dưới) và tổng của mảng (cận trên)
+    // Sử dụng for loop truyền thống để đạt hiệu năng tối đa trên V8 engine
+    for (let i = 0; i < n; i++) {
+        const num = nums[i]!
+        if (num > low) low = num
+        high += num
     }
-  }
 
-  // Khi vòng lặp kết thúc, low === high và là giá trị maxSum nhỏ nhất thoả mãn điều kiện
-  return low;
+    // Tối ưu trường hợp biên (Early Exits):
+    // 1. Nếu k = 1: Toàn bộ mảng là 1 mảng con duy nhất -> kết quả chính là tổng cả mảng (high)
+    if (k === 1) return high
+
+    // 2. Nếu k = n: Mỗi phần tử là một mảng con riêng biệt -> kết quả là phần tử lớn nhất (low)
+    if (k === n) return low
+
+    // Tìm kiếm nhị phân trên không gian đáp án [low, high]
+    // Invariant: Kết quả tối ưu luôn nằm trong đoạn [low, high]
+    while (low < high) {
+        const mid = Math.floor(low + (high - low) / 2)
+
+        if (canSplit(nums, k, mid)) {
+            // mid có thể là đáp án hợp lệ, tiếp tục thu hẹp tìm kết quả nhỏ hơn ở nửa trái
+            high = mid
+        } else {
+            // mid quá nhỏ, không thể chia thành <= k mảng con -> đáp án chắc chắn phải > mid
+            low = mid + 1
+        }
+    }
+
+    // Khi vòng lặp kết thúc, low === high và là giá trị maxSum nhỏ nhất thoả mãn điều kiện
+    return low
 }
 
 /**
@@ -54,27 +54,26 @@ export function splitArray(nums: number[], k: number): number {
  * Liệu có thể chia nums thành <= k mảng con liên tiếp sao cho tổng mỗi mảng con <= maxSum?
  */
 function canSplit(nums: number[], k: number, maxSum: number): boolean {
-  let subArrayCount = 1;
-  let currentSum = 0;
-  const n = nums.length;
+    let subArrayCount = 1
+    let currentSum = 0
+    const n = nums.length
 
-  for (let i = 0; i < n; i++) {
-    const num = nums[i]!;
+    for (let i = 0; i < n; i++) {
+        const num = nums[i]!
 
-    if (currentSum + num > maxSum) {
-      // Bắt đầu một mảng con mới
-      subArrayCount++;
-      currentSum = num;
+        if (currentSum + num > maxSum) {
+            // Bắt đầu một mảng con mới
+            subArrayCount++
+            currentSum = num
 
-      // Cắt tỉa nhánh sớm (Early pruning): Nếu vượt quá k mảng con thì không hợp lệ
-      if (subArrayCount > k) {
-        return false;
-      }
-    } else {
-      currentSum += num;
+            // Cắt tỉa nhánh sớm (Early pruning): Nếu vượt quá k mảng con thì không hợp lệ
+            if (subArrayCount > k) {
+                return false
+            }
+        } else {
+            currentSum += num
+        }
     }
-  }
 
-  return true;
+    return true
 }
-

@@ -1,10 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import {
-    isAnagram,
-    isAnagramCount,
-    isAnagramSorting,
-    isAnagramMap,
-} from './242-valid-anagram.js'
+import { isAnagram, isAnagramCount, isAnagramSorting, isAnagramMap } from './242-valid-anagram.js'
 
 describe('Pattern: Hash_Map -> 242-valid-anagram', () => {
     const implementations = [

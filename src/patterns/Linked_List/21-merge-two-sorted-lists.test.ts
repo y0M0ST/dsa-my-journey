@@ -1,10 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { mergeTwoLists, mergeTwoListsZeroAlloc } from './21-merge-two-sorted-lists.js'
-import {
-    ListNode,
-    arrayToList,
-    listToArray,
-} from '../../data_structures/linked_list/ListNode.js'
+import { ListNode, arrayToList, listToArray } from '../../data_structures/linked_list/ListNode.js'
 
 describe('Pattern: Linked_List -> 21-merge-two-sorted-lists', () => {
     const testCases = [

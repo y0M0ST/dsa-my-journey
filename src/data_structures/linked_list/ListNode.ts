@@ -44,9 +44,7 @@ export function listToArray(head: ListNode | null): number[] {
 
     while (current !== null) {
         if (steps++ >= MAX_STEPS) {
-            throw new Error(
-                'Phát hiện chu trình lặp vô tận khi chuyển đổi ListNode sang Array!'
-            )
+            throw new Error('Phát hiện chu trình lặp vô tận khi chuyển đổi ListNode sang Array!')
         }
         result.push(current.val)
         current = current.next
@@ -92,4 +90,3 @@ export function createLinkedListWithCycle(
 export function createCycleList(values: number[], pos: number): ListNode | null {
     return createLinkedListWithCycle(values, pos).head
 }
-
