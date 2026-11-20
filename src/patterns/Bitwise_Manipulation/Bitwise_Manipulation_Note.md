@@ -123,6 +123,13 @@ Xóa bit 1 cuối cùng  Trích xuất bit 1     Kiểm tra số lẻ
 
 ## 7. CHI TIẾT BÀI TOÁN THỰC CHIẾN
 
+### LeetCode 136 - Single Number (Easy - Tìm Phần Tử Độc Nhất Bằng Bit)
+- **Đề bài:** Cho mảng số nguyên `nums` trong đó mọi số xuất hiện 2 lần, ngoại trừ một số duy nhất xuất hiện 1 lần. Tìm số đó trong $O(N)$ thời gian và $O(1)$ bộ nhớ.
+- **Bản chất toán học (Abelian Group):**
+  - Phép toán XOR thỏa mãn 4 tính chất nhóm giao hoán: giao hoán, kết hợp, phần tử đơn vị $a \oplus 0 = a$, và tự nghịch đảo $a \oplus a = 0$.
+  - Triệt tiêu toàn bộ các cặp số trùng lặp thành $0$ chỉ bằng 1 phép tích lũy: $\text{result} \oplus= \text{num}$.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
 ### LeetCode 191 - Number of 1 Bits (Easy - Hamming Weight)
 - **Đề bài:** Đếm số lượng bit 1 (set bits) trong biểu diễn nhị phân của số nguyên dương 32-bit.
 - **Bản chất toán học & Cơ chế CPU:**
