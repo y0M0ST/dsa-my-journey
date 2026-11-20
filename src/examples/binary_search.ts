@@ -1,7 +1,9 @@
 /**
  * Canonical Examples: Binary Search Templates & Variations
  *
- * Mẫu chuẩn các biến thể Tìm kiếm nhị phân thông dụng trong TypeScript.
+ * Mẫu chuẩn 4 biến thể Tìm kiếm nhị phân thông dụng trong TypeScript.
+ * Tối ưu hóa vi xử lý với phép dịch bit không dấu `(left + right) >>> 1`
+ * thay cho phép chia số thực `Math.floor`, ngăn ngừa lỗi tràn số nguyên 32-bit.
  */
 
 /**
@@ -13,7 +15,7 @@ export function binarySearchClassic(nums: number[], target: number): number {
     let right = nums.length - 1
 
     while (left <= right) {
-        const mid = left + Math.floor((right - left) / 2)
+        const mid = (left + right) >>> 1
         const midVal = nums[mid]!
 
         if (midVal === target) {
@@ -38,7 +40,7 @@ export function lowerBound(nums: number[], target: number): number {
     let right = nums.length
 
     while (left < right) {
-        const mid = left + Math.floor((right - left) / 2)
+        const mid = (left + right) >>> 1
         if (nums[mid]! >= target) {
             right = mid // Thu hẹp biên phải nhưng vẫn giữ mid làm ứng viên
         } else {
@@ -58,7 +60,7 @@ export function upperBound(nums: number[], target: number): number {
     let right = nums.length
 
     while (left < right) {
-        const mid = left + Math.floor((right - left) / 2)
+        const mid = (left + right) >>> 1
         if (nums[mid]! > target) {
             right = mid
         } else {
@@ -81,7 +83,7 @@ export function binarySearchOnAnswer(
     let result = high
 
     while (low <= high) {
-        const mid = low + Math.floor((high - low) / 2)
+        const mid = (low + high) >>> 1
 
         if (isFeasible(mid)) {
             result = mid // Ghi nhận đáp án hợp lệ, tìm giá trị nhỏ hơn ở nửa trái
