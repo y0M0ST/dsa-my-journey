@@ -1,5 +1,10 @@
-import { describe, it, expect } from 'vitest'
-import { lengthOfLongestSubstring } from './3-longest-substring.js'
+import { describe, expect, it } from 'vitest'
+import {
+    lengthOfLongestSubstring,
+    lengthOfLongestSubstringASCII,
+    lengthOfLongestSubstringMap,
+    lengthOfLongestSubstringSet,
+} from './3-longest-substring.js'
 
 describe('Pattern: Sliding_Window -> 3-longest-substring', () => {
     interface TestCase {
@@ -23,7 +28,7 @@ describe('Pattern: Sliding_Window -> 3-longest-substring', () => {
         {
             s: 'pwwkew',
             expected: 3,
-            description: 'LeetCode Ex 3: chuỗi "wke" độ dài 3 (không phải subsequence "pwke")',
+            description: 'LeetCode Ex 3: chuỗi "wke" độ dài 3',
         },
 
         // 2. Trường hợp biên (Edge cases) cơ bản
@@ -117,7 +122,32 @@ describe('Pattern: Sliding_Window -> 3-longest-substring', () => {
         },
     ]
 
-    it.each(testCases)('$description (s: "$s" -> expected: $expected)', ({ s, expected }) => {
-        expect(lengthOfLongestSubstring(s)).toBe(expected)
+    const implementations = [
+        { name: 'lengthOfLongestSubstring (Default)', fn: lengthOfLongestSubstring },
+        { name: 'lengthOfLongestSubstringASCII (Int32Array)', fn: lengthOfLongestSubstringASCII },
+        { name: 'lengthOfLongestSubstringMap (Universal Map)', fn: lengthOfLongestSubstringMap },
+        { name: 'lengthOfLongestSubstringSet (Shrinkable Set)', fn: lengthOfLongestSubstringSet },
+    ]
+
+    describe.each(implementations)('$name', ({ fn }) => {
+        it.each(testCases)('$description (s: "$s" -> expected: $expected)', ({ s, expected }) => {
+            expect(fn(s)).toBe(expected)
+        })
+    })
+
+    describe('Unicode & Extended Character Support', () => {
+        it('xử lý chuỗi Unicode tiếng Việt có dấu với Map và Set', () => {
+            const unicodeStr = 'học thuật toán thuật toán'
+            expect(lengthOfLongestSubstring(unicodeStr)).toBe(
+                lengthOfLongestSubstringMap(unicodeStr)
+            )
+        })
+
+        it('xử lý chuỗi ký tự hỗn hợp có ký tự đặc biệt', () => {
+            const mixed = 'αβγδεαβγ'
+            expect(lengthOfLongestSubstring(mixed)).toBe(5)
+            expect(lengthOfLongestSubstringMap(mixed)).toBe(5)
+            expect(lengthOfLongestSubstringSet(mixed)).toBe(5)
+        })
     })
 })
