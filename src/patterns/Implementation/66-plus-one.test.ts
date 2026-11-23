@@ -1,9 +1,14 @@
-import { describe, it, expect } from 'vitest'
-import { plusOne } from './66-plus-one.js'
+import { describe, expect, it } from 'vitest'
+import {
+    plusOne,
+    plusOneBigInt,
+    plusOneCarryLoop,
+    plusOneInPlace,
+} from './66-plus-one.js'
 
 describe('Pattern: Implementation -> 66-plus-one', () => {
     const testCases = [
-        // 1. Case cơ bản học sinh giỏi: Không có nhớ
+        // 1. Case cơ bản: Không có nhớ
         { input: [1, 2, 3], expected: [1, 2, 4] },
         { input: [4, 3, 2, 1], expected: [4, 3, 2, 2] },
 
@@ -27,15 +32,36 @@ describe('Pattern: Implementation -> 66-plus-one', () => {
         { input: [9, 9, 9, 9, 9], expected: [1, 0, 0, 0, 0, 0] },
     ]
 
-    it.each(testCases)('với input $input thì kết quả phải là $expected', ({ input, expected }) => {
-        // Dùng toStrictEqual thay cho toEqual để check strict type của Array cho chắc cốp
-        expect(plusOne([...input])).toStrictEqual(expected)
+    const implementations = [
+        { name: 'plusOne (Default)', fn: plusOne },
+        { name: 'plusOneInPlace (O(1) Memory)', fn: plusOneInPlace },
+        { name: 'plusOneCarryLoop (Explicit Carry)', fn: plusOneCarryLoop },
+        { name: 'plusOneBigInt (BigInt Baseline)', fn: plusOneBigInt },
+    ]
+
+    describe.each(implementations)('$name', ({ fn }) => {
+        it.each(testCases)(
+            'với input $input thì kết quả phải là $expected',
+            ({ input, expected }) => {
+                expect(fn([...input])).toStrictEqual(expected)
+            }
+        )
     })
 
-    it('in-place modification: trả về đúng tham chiếu ban đầu khi không tràn viền', () => {
-        const arr = [1, 2, 8]
-        const res = plusOne(arr)
-        expect(res).toBe(arr)
-        expect(res).toStrictEqual([1, 2, 9])
+    describe('In-place Modification & Memory Reference Invariant', () => {
+        it('in-place modification: trả về đúng tham chiếu ban đầu khi không tràn viền', () => {
+            const arr = [1, 2, 8]
+            const res = plusOneInPlace(arr)
+            expect(res).toBe(arr)
+            expect(res).toStrictEqual([1, 2, 9])
+        })
+
+        it('3-way equivalence: cả 3 giải pháp cho kết quả đồng nhất trên số cực lớn', () => {
+            const bigArray = [9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]
+            const expected = [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+            expect(plusOneInPlace([...bigArray])).toStrictEqual(expected)
+            expect(plusOneCarryLoop([...bigArray])).toStrictEqual(expected)
+            expect(plusOneBigInt([...bigArray])).toStrictEqual(expected)
+        })
     })
 })
