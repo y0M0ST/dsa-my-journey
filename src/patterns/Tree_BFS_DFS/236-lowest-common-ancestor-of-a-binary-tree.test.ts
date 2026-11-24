@@ -1,16 +1,14 @@
 import { describe, it, expect } from 'vitest'
-import { TreeNode, arrayToTree } from '../../data_structures/tree/TreeNode.js'
+import {
+    TreeNode,
+    arrayToTree,
+    findNode,
+} from '../../data_structures/tree/TreeNode.js'
 import {
     lowestCommonAncestor,
     lowestCommonAncestorPostOrder,
     lowestCommonAncestorParentMap,
 } from './236-lowest-common-ancestor-of-a-binary-tree.js'
-
-function findNode(root: TreeNode | null, val: number): TreeNode | null {
-    if (root === null) return null
-    if (root.val === val) return root
-    return findNode(root.left, val) || findNode(root.right, val)
-}
 
 describe('Pattern: Tree_BFS_DFS -> 236-lowest-common-ancestor-of-a-binary-tree', () => {
     // Cây chuẩn LeetCode: [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4]
