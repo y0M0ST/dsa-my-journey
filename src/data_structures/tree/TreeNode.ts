@@ -168,3 +168,18 @@ export function cloneTree(root: TreeNode | null): TreeNode | null {
     if (root === null) return null
     return new TreeNode(root.val, cloneTree(root.left), cloneTree(root.right))
 }
+
+/**
+ * Helper 8: Tìm kiếm con trỏ tới node mang giá trị val trong cây nhị phân.
+ * Phục vụ thiết lập fixture kiểm thử cho các bài toán truyền tham chiếu node (như LC 236 LCA).
+ *
+ * @param root Node gốc của cây nhị phân
+ * @param val Giá trị số nguyên cần tìm
+ * @returns Con trỏ trỏ tới TreeNode tìm thấy, hoặc null nếu không tồn tại
+ */
+export function findNode(root: TreeNode | null, val: number): TreeNode | null {
+    if (root === null) return null
+    if (root.val === val) return root
+    return findNode(root.left, val) || findNode(root.right, val)
+}
+
