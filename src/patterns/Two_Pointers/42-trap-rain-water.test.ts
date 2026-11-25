@@ -1,5 +1,11 @@
-import { describe, it, expect } from 'vitest'
-import { trapRainWater } from './42-trap-rain-water.js'
+import { describe, expect, it } from 'vitest'
+import {
+    trap,
+    trapRainWater,
+    trapRainWaterDP,
+    trapRainWaterMonotonicStack,
+    trapRainWaterTwoPointers,
+} from './42-trap-rain-water.js'
 
 describe('Pattern: Two_Pointers -> 42-trap-rain-water', () => {
     const testCases = [
@@ -16,10 +22,32 @@ describe('Pattern: Two_Pointers -> 42-trap-rain-water', () => {
         { height: [2, 1], expected: 0 },
     ]
 
-    it.each(testCases)(
-        'với mảng địa hình height = $height thì lượng nước đọng lại phải là $expected',
-        ({ height, expected }) => {
-            expect(trapRainWater(height)).toBe(expected)
-        }
-    )
+    const implementations = [
+        { name: 'trapRainWater (Default)', fn: trapRainWater },
+        { name: 'trapRainWaterTwoPointers (O(1) Space)', fn: trapRainWaterTwoPointers },
+        { name: 'trapRainWaterDP (Prefix/Suffix Max)', fn: trapRainWaterDP },
+        { name: 'trapRainWaterMonotonicStack (Horizontal Layers)', fn: trapRainWaterMonotonicStack },
+        { name: 'trap (Alias)', fn: trap },
+    ]
+
+    describe.each(implementations)('$name', ({ fn }) => {
+        it.each(testCases)(
+            'với mảng địa hình height = $height thì lượng nước đọng lại phải là $expected',
+            ({ height, expected }) => {
+                expect(fn(height)).toBe(expected)
+            }
+        )
+    })
+
+    describe('Equivalence & Complex Terrains', () => {
+        it('cả 3 phương pháp đồng nhất kết quả trên địa hình lòng chảo sâu nhiều đỉnh', () => {
+            const complexTerrain = [5, 2, 1, 2, 1, 5, 3, 1, 4]
+            const twoPointersRes = trapRainWaterTwoPointers(complexTerrain)
+            const dpRes = trapRainWaterDP(complexTerrain)
+            const stackRes = trapRainWaterMonotonicStack(complexTerrain)
+
+            expect(twoPointersRes).toBe(dpRes)
+            expect(dpRes).toBe(stackRes)
+        })
+    })
 })
