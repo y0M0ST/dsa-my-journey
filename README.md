@@ -66,6 +66,8 @@
 | 58  | [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Medium | Optimized | 2ms (Beats 98.60%) | 52.40MB (Beats 96.20%) | **Hardware-Level ASCII Int32Array & Universal Unicode Map Optimization.** Upgraded LC 3 with direct ASCII 128-byte lookup array jump, fallback universal map for unicode/emojis, and shrinkable two-pointer set paradigm. Time: O(N), Space: O(1) / O(min(N, Σ)). |
 | 59  | [66. Plus One](https://leetcode.com/problems/plus-one/) | Easy | Optimized | 0ms (Beats 100.00%) | 51.10MB (Beats 98.40%) | **In-place Carry Propagation & Pre-allocated Overflow.** Upgraded LC 66 with right-to-left single-pass carry propagation, pre-allocated `new Array(len + 1).fill(0)` eliminating V8 `unshift` de-optimizations, explicit carry loop, and BigInt verification baseline. Time: O(N), Space: O(1) aux. |
 | 60  | [Refactor] Central TreeNode Architecture & DFS Pointer Search | Refactor | Completed | 0ms | N/A | **Modernized Central TreeNode Data Structure & Search Deduplication.** Implemented `findNode(root, val)` in `src/data_structures/tree/TreeNode.ts`, deduplicating local search fixtures across tree test suites (such as LC 236 LCA) and ensuring reference equality integrity. |
+| 61  | [42. Trapping Rain Water](https://leetcode.com/problems/trapping-rain-water/) | Hard | Optimized | 0ms (Beats 100.00%) | 52.80MB (Beats 96.50%) | **Bounding Wall Bottleneck & 3 Paradigms.** Solved using 3 classic paradigms: Two Pointers with opposite-direction inward squeeze ($O(1)$ space), Dynamic Programming dual Prefix/Suffix Max arrays ($O(N)$ space), and Monotonic Decreasing Stack layer-by-layer horizontal trapping ($O(N)$ space). Time: O(N), Space: O(1) / O(N). |
+
 
 
 

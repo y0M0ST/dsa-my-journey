@@ -136,3 +136,13 @@ Opposite-Direction Same-Direction Bounding Wall
   - Squeeze từ ngoài vào trong và điền ngược mảng kết quả từ cuối về đầu (`pos = n - 1` xuống $0$). Đạt $O(N)$ thời gian thuần túy mà không cần gọi hàm `sort()`.
 - **Kết quả:** Đạt $1\text{ms}$ (Beats 98.40%) trên LeetCode!
 
+### LeetCode 42 - Trapping Rain Water (Hard - Hứng Nước Mưa Trùm Cuối)
+- **Đề bài:** Cho bản đồ độ cao các cột `height`, tính tổng lượng nước mưa đọng lại.
+- **Bản chất toán học:** Nước đọng tại cột $i$ bị giới hạn bởi $\min(\text{leftMax}, \text{rightMax}) - \text{height}[i]$.
+- **3 trường phái giải thuật:**
+  1. **Two Pointers:** Duyệt từ phía có độ cao biên nhỏ hơn, $O(N)$ thời gian, **$O(1)$ bộ nhớ phụ**.
+  2. **Dynamic Programming:** Mảng `leftMax` và `rightMax` tính trước trong $O(N)$ bộ nhớ.
+  3. **Monotonic Decreasing Stack:** Tính lượng nước theo từng lớp ngang khi gặp đáy hồ $O(N)$.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+
