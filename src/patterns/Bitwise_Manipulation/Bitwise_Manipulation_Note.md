@@ -153,4 +153,14 @@ Xóa bit 1 cuối cùng  Trích xuất bit 1     Kiểm tra số lẻ
   - Miễn nhiễm hoàn toàn với lỗi tràn số nguyên 32-bit (Integer Overflow) thường gặp ở công thức Gauss $\frac{n(n+1)}{2}$.
 - **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
 
+### LeetCode 231 - Power of Two (Easy - Lũy Thừa Của 2)
+- **Đề bài:** Cho số nguyên `n`, kiểm tra xem `n` có phải là lũy thừa của 2 hay không ($n = 2^x$).
+- **Bản chất toán học nhị phân:** Số lũy thừa của 2 chỉ có DUY NHẤT một bit 1 trong biểu diễn nhị phân.
+- **3 giải pháp O(1) Time, O(1) Space:**
+  1. **Brian Kernighan Trick:** `n > 0 && (n & (n - 1)) === 0`.
+  2. **Lowest Set Bit Isolation:** `n > 0 && (n & -n) === n`.
+  3. **Ước số của 2^30:** `n > 0 && (1 << 30) % n === 0`.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+
 
