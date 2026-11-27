@@ -1,23 +1,19 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { DynamicArray } from './DynamicArray.js'
 
 describe('Dynamic Array Architecture', () => {
     it('Quá trình mảng tự động phình to (Resizing)', () => {
-        // Khởi tạo nhà trọ có đúng 2 phòng
         const myArr = new DynamicArray(2)
         expect(myArr.getCapacity()).toBe(2)
 
-        // Nhét 2 người vào -> Vẫn ổn, chưa cần chuyển nhà
         myArr.push(10)
         myArr.push(20)
         expect(myArr.getCapacity()).toBe(2)
 
-        // Nhét người thứ 3 -> Nhà trọ full! Hệ thống tự kích hoạt nhân đôi thành 4 phòng!
         myArr.push(30)
         expect(myArr.getCapacity()).toBe(4)
-        expect(myArr.get(2)).toBe(30) // Khách số 30 vẫn an toàn ở phòng index 2
+        expect(myArr.get(2)).toBe(30)
 
-        // Nhét tiếp người thứ 4 và 5 -> Kích hoạt nhân đôi lần nữa thành 8 phòng!
         myArr.push(40)
         myArr.push(50)
         expect(myArr.getCapacity()).toBe(8)
@@ -30,9 +26,74 @@ describe('Dynamic Array Architecture', () => {
 
         expect(myArr.get(1)).toBe(200)
 
-        myArr.pop() // Đuổi ông 200 đi
-        // Bây giờ nhét ông 300 vào, ổng sẽ chiếm lại cái phòng của ông 200 vừa bỏ lại
+        const popped = myArr.pop()
+        expect(popped).toBe(200)
+
         myArr.push(300)
         expect(myArr.get(1)).toBe(300)
+    })
+
+    it('Chèn phần tử vào vị trí bất kỳ (insert) và dịch chuyển mảng', () => {
+        const arr = new DynamicArray<string>(2)
+        arr.push('A')
+        arr.push('C')
+
+        arr.insert(1, 'B') // Chèn 'B' vào giữa 'A' và 'C'
+        expect(arr.toArray()).toEqual(['A', 'B', 'C'])
+        expect(arr.size()).toBe(3)
+    })
+
+    it('Xóa phần tử tại vị trí bất kỳ (remove) và dồn mảng', () => {
+        const arr = new DynamicArray<number>(4)
+        arr.push(10)
+        arr.push(20)
+        arr.push(30)
+        arr.push(40)
+
+        const removed = arr.remove(1) // Xóa 20
+        expect(removed).toBe(20)
+        expect(arr.toArray()).toEqual([10, 30, 40])
+        expect(arr.size()).toBe(3)
+    })
+
+    it('Tự động thu gọn dung lượng (Shrinking) và shrinkToFit', () => {
+        const arr = new DynamicArray<number>(8)
+        for (let i = 0; i < 8; i++) {
+            arr.push(i)
+        }
+        expect(arr.getCapacity()).toBe(8)
+
+        // Pop liên tục để giảm xuống <= 1/4 dung lượng
+        for (let i = 0; i < 7; i++) {
+            arr.pop()
+        }
+        // Dung lượng tự co lại để tiết kiệm RAM
+        expect(arr.getCapacity()).toBeLessThanOrEqual(4)
+
+        arr.shrinkToFit()
+        expect(arr.getCapacity()).toBe(2)
+    })
+
+    it('Hỗ trợ Iterable Protocol và vòng lặp for...of', () => {
+        const arr = new DynamicArray<number>(2)
+        arr.push(1)
+        arr.push(2)
+        arr.push(3)
+
+        const collected: number[] = []
+        for (const item of arr) {
+            collected.push(item)
+        }
+        expect(collected).toEqual([1, 2, 3])
+    })
+
+    it('Bảo vệ an toàn khi truy cập vượt ngoài biên giới hạn (Boundary Exception)', () => {
+        const arr = new DynamicArray<number>(2)
+        arr.push(42)
+
+        expect(() => arr.get(5)).toThrow('Index out of bounds!')
+        expect(() => arr.get(-1)).toThrow('Index out of bounds!')
+        expect(() => arr.set(5, 100)).toThrow('Index out of bounds!')
+        expect(() => arr.remove(5)).toThrow('Index out of bounds!')
     })
 })
