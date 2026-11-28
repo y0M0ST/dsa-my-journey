@@ -128,3 +128,21 @@ Opposite-Direction Same-Direction Bounding Wall
   1. **Two Pointers tại chỗ (Zero Memory Allocation):** Duyệt `left` từ $0$ và `right` từ $n - 1$, nhảy qua ký tự đặc biệt bằng kiểm tra mã ASCII trực tiếp.
   2. **Tránh bẫy Regex Heap Allocation:** Không gọi `replace(/[^a-z0-9]/g, '')` hay `split('').reverse().join('')` giúp tiết kiệm $O(N)$ bộ nhớ Heap trên V8 Engine.
 - **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+### LeetCode 977 - Squares of a Sorted Array (Easy - Bình Phương Mảng Đã Sắp Xếp)
+- **Đề bài:** Cho mảng số nguyên đã sắp xếp tăng dần `nums`, trả về mảng bình phương của các số cũng được sắp xếp tăng dần. Yêu cầu thời gian $O(N)$.
+- **Bất biến hai đầu (Outside-In Extremum Invariant):**
+  - Vì $(-x)^2 = x^2$, giá trị bình phương lớn nhất luôn nằm ở một trong hai đầu biên (`left` hoặc `right`).
+  - Squeeze từ ngoài vào trong và điền ngược mảng kết quả từ cuối về đầu (`pos = n - 1` xuống $0$). Đạt $O(N)$ thời gian thuần túy mà không cần gọi hàm `sort()`.
+- **Kết quả:** Đạt $1\text{ms}$ (Beats 98.40%) trên LeetCode!
+
+### LeetCode 42 - Trapping Rain Water (Hard - Hứng Nước Mưa Trùm Cuối)
+- **Đề bài:** Cho bản đồ độ cao các cột `height`, tính tổng lượng nước mưa đọng lại.
+- **Bản chất toán học:** Nước đọng tại cột $i$ bị giới hạn bởi $\min(\text{leftMax}, \text{rightMax}) - \text{height}[i]$.
+- **3 trường phái giải thuật:**
+  1. **Two Pointers:** Duyệt từ phía có độ cao biên nhỏ hơn, $O(N)$ thời gian, **$O(1)$ bộ nhớ phụ**.
+  2. **Dynamic Programming:** Mảng `leftMax` và `rightMax` tính trước trong $O(N)$ bộ nhớ.
+  3. **Monotonic Decreasing Stack:** Tính lượng nước theo từng lớp ngang khi gặp đáy hồ $O(N)$.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+

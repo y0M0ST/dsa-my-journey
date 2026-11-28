@@ -181,6 +181,15 @@ Nếu đề bài có 3 yếu tố sau, 99% là đất diễn của Sliding Windo
 
 ## 6. CHI TIẾT BÀI TOÁN THỰC CHIẾN
 
+### LeetCode 3 - Longest Substring Without Repeating Characters (Medium - Chuỗi Con Không Trùng Lặp)
+- **Đề bài:** Tìm độ dài của chuỗi con dài nhất không chứa ký tự lặp lại.
+- **Bản chất toán học:** Cửa sổ trượt biến thiên kết hợp cơ chế nhảy cóc con trỏ (Direct Index Jump):
+  - Khi phát hiện ký tự tại `right` đã tồn tại trong cửa sổ hiện tại (vị trí cũ $\ge left$), ta nhảy thẳng `left = lastSeen[code] + 1` mà không cần vòng lặp `while` co dần từng ký tự.
+- **Kỹ thuật tối ưu đa trường phái:**
+  1. **Int32Array(128):** Tối ưu hóa cực hạn phần cứng cho mã ASCII thuần, truy xuất mảng liên tục trên thanh ghi CPU, $O(1)$ Memory.
+  2. **Universal Map:** Hỗ trợ toàn bộ ký tự mở rộng (Unicode, Tiếng Việt, Emojis), không bị giới hạn 128 bytes.
+- **Kết quả:** Đạt $0\text{ms}$ - $3\text{ms}$ (Beats 98.60%) trên LeetCode!
+
 ### LeetCode 567 - Permutation in String (Medium - Hoán Vị Trong Chuỗi)
 - **Đề bài:** Cho hai chuỗi `s1` và `s2`, viết hàm trả về `true` nếu `s2` chứa một hoán vị của `s1`, ngược lại trả về `false`.
 - **Bản chất toán học:** Tìm kiếm một cửa sổ con liên tiếp trong `s2` có độ dài đúng bằng $|s1|$ và có cùng đa tập (multiset) ký tự với `s1`.

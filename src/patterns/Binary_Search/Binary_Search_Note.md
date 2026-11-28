@@ -77,7 +77,7 @@ Nếu search space có tính đơn điệu và có thể loại bỏ một phầ
 | **Không gian tìm kiếm** | Mảng đã sort `[0, n - 1]` | Mảng đã sort `[0, n - 1]` | Miền giá trị `[minVal, maxVal]` |
 | **Cập nhật biên** | `left = mid + 1` / `right = mid - 1` | `left = mid + 1` / `right = mid` | `low = mid + 1` / `high = mid - 1` (kèm `result`) |
 | **Kết thúc** | `return mid` hoặc `return -1` | `return nums[left]` | `return result` hoặc `return low` |
-| **Bài tiêu biểu** | LC 704, LC 35, LC 74 | LC 153, LC 34 | LC 875, LC 1011, LC 410 |
+| **Bài tiêu biểu** | LC 704, LC 35, LC 74 | LC 153, LC 34, LC 162 | LC 875, LC 1011, LC 410 |
 
 ---
 
@@ -93,3 +93,13 @@ Nếu search space có tính đơn điệu và có thể loại bỏ một phầ
   2. *Two-pass Binary Search:* Tìm hàng trước, tìm cột sau.
   3. *Staircase Search:* Bậc thang từ góc trên-phải $O(M + N)$.
 - **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+### LeetCode 162 - Find Peak Element (Medium - Tìm Phần Tử Đỉnh Núi)
+- **Đề bài:** Cho mảng số nguyên `nums` thỏa mãn $nums[i] \neq nums[i + 1]$. Tìm và trả về chỉ số index của một đỉnh bất kỳ (phần tử lớn hơn hẳn 2 lân cận). Giả định $nums[-1] = nums[n] = -\infty$. Yêu cầu thời gian $O(\log N)$.
+- **Nguyên lý Gradient / Leo đồi (Hill Climbing Invariant):**
+  - Mảng không được sắp xếp toàn cục, nhưng tính chất độ dốc cục bộ vẫn cho phép loại bỏ một nửa không gian tìm kiếm:
+    - Nếu $nums[mid] < nums[mid + 1]$: Đồ thị dốc lên sang phải, mà biên $nums[n] = -\infty$, chắc chắn tồn tại ít nhất 1 đỉnh ở nửa phải $\to left = mid + 1$.
+    - Nếu $nums[mid] > nums[mid + 1]$: Đồ thị dốc xuống sang phải, đỉnh có thể là $mid$ hoặc nằm ở nửa trái $\to right = mid$.
+  - Sử dụng Template 2 (`while (left < right)`), hội tụ chuẩn xác về đỉnh mà không cần xử lý tràn biên.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+

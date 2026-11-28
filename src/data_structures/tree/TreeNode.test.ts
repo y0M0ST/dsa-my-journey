@@ -8,6 +8,7 @@ import {
     preorderTraversal,
     postorderTraversal,
     cloneTree,
+    findNode,
 } from './TreeNode.js'
 
 describe('Data Structure: Binary Tree (TreeNode, arrayToTree, treeToArray)', () => {
@@ -139,5 +140,23 @@ describe('Data Structure: Binary Tree (TreeNode, arrayToTree, treeToArray)', () 
             expect(cloneTree(null)).toBeNull()
         })
     })
-})
 
+    describe('findNode: Tìm kiếm tham chiếu TreeNode theo giá trị', () => {
+        const tree = arrayToTree([3, 5, 1, 6, 2, 0, 8, null, null, 7, 4])
+
+        it('tìm thấy node gốc và các node lá sâu', () => {
+            const rootNode = findNode(tree, 3)
+            expect(rootNode).toBe(tree)
+            expect(rootNode?.val).toBe(3)
+
+            const leafNode = findNode(tree, 7)
+            expect(leafNode).not.toBeNull()
+            expect(leafNode?.val).toBe(7)
+        })
+
+        it('trả về null khi giá trị không tồn tại trong cây hoặc cây rỗng', () => {
+            expect(findNode(tree, 999)).toBeNull()
+            expect(findNode(null, 5)).toBeNull()
+        })
+    })
+})

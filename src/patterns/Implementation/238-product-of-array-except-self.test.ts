@@ -9,7 +9,10 @@ describe('Pattern: Implementation -> 238-product-of-array-except-self', () => {
     const implementations = [
         { name: 'productExceptSelf (Default)', fn: productExceptSelf },
         { name: 'productExceptSelfOptimal (O(1) Aux Space)', fn: productExceptSelfOptimal },
-        { name: 'productExceptSelfPrefixSuffix (O(N) Aux Space)', fn: productExceptSelfPrefixSuffix },
+        {
+            name: 'productExceptSelfPrefixSuffix (O(N) Aux Space)',
+            fn: productExceptSelfPrefixSuffix,
+        },
     ]
 
     describe.each(implementations)('$name', ({ fn }) => {

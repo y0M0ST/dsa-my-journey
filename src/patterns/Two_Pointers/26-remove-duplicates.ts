@@ -38,5 +38,3 @@ export function removeDuplicates(nums: number[]): number {
 
 // Export alias hỗ trợ các file test hoặc LeetCode template generator
 export const removeDuplicatesFromSortedArray = removeDuplicates
-
-

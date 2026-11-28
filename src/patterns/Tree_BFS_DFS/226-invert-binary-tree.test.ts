@@ -98,17 +98,20 @@ describe('Pattern: Tree_BFS_DFS -> 226-invert-binary-tree', () => {
     })
 
     describe('Tính chất tự nghịch đảo (Involution Invariant: f(f(T)) === T)', () => {
-        it.each(testCases)('Đảo ngược 2 lần phải khôi phục lại cấu trúc cây ban đầu ($desc)', ({ input }) => {
-            const original = arrayToTree(input)
-            const cloned = cloneTree(original)
+        it.each(testCases)(
+            'Đảo ngược 2 lần phải khôi phục lại cấu trúc cây ban đầu ($desc)',
+            ({ input }) => {
+                const original = arrayToTree(input)
+                const cloned = cloneTree(original)
 
-            // Đảo ngược lần 1 rồi đảo ngược lần 2
-            const invertedOnce = invertTreeDFS(cloned)
-            const invertedTwice = invertTreeDFS(invertedOnce)
+                // Đảo ngược lần 1 rồi đảo ngược lần 2
+                const invertedOnce = invertTreeDFS(cloned)
+                const invertedTwice = invertTreeDFS(invertedOnce)
 
-            expect(isSameTree(invertedTwice, original)).toBe(true)
-            expect(treeToArray(invertedTwice)).toEqual(input)
-        })
+                expect(isSameTree(invertedTwice, original)).toBe(true)
+                expect(treeToArray(invertedTwice)).toEqual(input)
+            }
+        )
     })
 
     describe('Kiểm thử cây suy biến sâu (Deep Skewed Tree - 100 levels)', () => {

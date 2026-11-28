@@ -82,4 +82,3 @@ function canEatAll(piles: number[], h: number, speed: number): boolean {
 
 // Export alias hỗ trợ các file test hoặc LeetCode template generator
 export const minEatingSpeed = kokoEatingBananas
-

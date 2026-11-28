@@ -123,6 +123,13 @@ Xóa bit 1 cuối cùng  Trích xuất bit 1     Kiểm tra số lẻ
 
 ## 7. CHI TIẾT BÀI TOÁN THỰC CHIẾN
 
+### LeetCode 136 - Single Number (Easy - Tìm Phần Tử Độc Nhất Bằng Bit)
+- **Đề bài:** Cho mảng số nguyên `nums` trong đó mọi số xuất hiện 2 lần, ngoại trừ một số duy nhất xuất hiện 1 lần. Tìm số đó trong $O(N)$ thời gian và $O(1)$ bộ nhớ.
+- **Bản chất toán học (Abelian Group):**
+  - Phép toán XOR thỏa mãn 4 tính chất nhóm giao hoán: giao hoán, kết hợp, phần tử đơn vị $a \oplus 0 = a$, và tự nghịch đảo $a \oplus a = 0$.
+  - Triệt tiêu toàn bộ các cặp số trùng lặp thành $0$ chỉ bằng 1 phép tích lũy: $\text{result} \oplus= \text{num}$.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
 ### LeetCode 191 - Number of 1 Bits (Easy - Hamming Weight)
 - **Đề bài:** Đếm số lượng bit 1 (set bits) trong biểu diễn nhị phân của số nguyên dương 32-bit.
 - **Bản chất toán học & Cơ chế CPU:**
@@ -137,4 +144,23 @@ Xóa bit 1 cuối cùng  Trích xuất bit 1     Kiểm tra số lẻ
   1. **Least Significant Bit (LSB):** $\text{dp}[i] = \text{dp}[i \gg 1] + (i \ \& \ 1)$. Phép toán $i \gg 1$ bỏ bit cuối cùng.
   2. **Brian Kernighan State Transition:** $\text{dp}[i] = \text{dp}[i \ \& \ (i - 1)] + 1$. Phép xóa bit 1 thấp nhất đưa về trạng thái đã giải xong nhỏ hơn $i$.
 - **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+### LeetCode 268 - Missing Number (Easy - Tìm Số Thiếu Trong Dãy)
+- **Đề bài:** Cho mảng `nums` chứa $n$ số phân biệt trong khoảng $[0, n]$, tìm số duy nhất bị thiếu.
+- **Bản chất toán học & Cơ chế triệt tiêu XOR:**
+  - Áp dụng tính giao hoán, kết hợp và tự triệt tiêu $x \oplus x = 0$:
+    $$\text{missing} = n \oplus \left(\bigoplus_{i=0}^{n-1} i \oplus \text{nums}[i]\right)$$
+  - Miễn nhiễm hoàn toàn với lỗi tràn số nguyên 32-bit (Integer Overflow) thường gặp ở công thức Gauss $\frac{n(n+1)}{2}$.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+### LeetCode 231 - Power of Two (Easy - Lũy Thừa Của 2)
+- **Đề bài:** Cho số nguyên `n`, kiểm tra xem `n` có phải là lũy thừa của 2 hay không ($n = 2^x$).
+- **Bản chất toán học nhị phân:** Số lũy thừa của 2 chỉ có DUY NHẤT một bit 1 trong biểu diễn nhị phân.
+- **3 giải pháp O(1) Time, O(1) Space:**
+  1. **Brian Kernighan Trick:** `n > 0 && (n & (n - 1)) === 0`.
+  2. **Lowest Set Bit Isolation:** `n > 0 && (n & -n) === n`.
+  3. **Ước số của 2^30:** `n > 0 && (1 << 30) % n === 0`.
+- **Kết quả:** Đạt $0\text{ms}$ (Beats 100.00%) trên LeetCode!
+
+
 
