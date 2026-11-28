@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-    plusOne,
-    plusOneBigInt,
-    plusOneCarryLoop,
-    plusOneInPlace,
-} from './66-plus-one.js'
+import { plusOne, plusOneBigInt, plusOneCarryLoop, plusOneInPlace } from './66-plus-one.js'
 
 describe('Pattern: Implementation -> 66-plus-one', () => {
     const testCases = [

@@ -121,8 +121,7 @@ export function trapRainWaterMonotonicStack(height: number[]): number {
 
             const leftIdx = stack[stack.length - 1]!
             const distance = i - leftIdx - 1
-            const boundedHeight =
-                Math.min(height[leftIdx]!, height[i]!) - height[bottomIdx]!
+            const boundedHeight = Math.min(height[leftIdx]!, height[i]!) - height[bottomIdx]!
 
             totalWater += distance * boundedHeight
         }

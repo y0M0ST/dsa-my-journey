@@ -26,7 +26,10 @@ describe('Pattern: Two_Pointers -> 42-trap-rain-water', () => {
         { name: 'trapRainWater (Default)', fn: trapRainWater },
         { name: 'trapRainWaterTwoPointers (O(1) Space)', fn: trapRainWaterTwoPointers },
         { name: 'trapRainWaterDP (Prefix/Suffix Max)', fn: trapRainWaterDP },
-        { name: 'trapRainWaterMonotonicStack (Horizontal Layers)', fn: trapRainWaterMonotonicStack },
+        {
+            name: 'trapRainWaterMonotonicStack (Horizontal Layers)',
+            fn: trapRainWaterMonotonicStack,
+        },
         { name: 'trap (Alias)', fn: trap },
     ]
 

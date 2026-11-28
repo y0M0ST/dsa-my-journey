@@ -19,10 +19,7 @@ import {
     hammingWeightKernighan,
     hammingWeightShift,
 } from '../patterns/Bitwise_Manipulation/191-number-of-1-bits.js'
-import {
-    twoSumBinarySearch,
-    twoSumTwoPointers,
-} from '../patterns/Two_Pointers/167-two-sum.js'
+import { twoSumBinarySearch, twoSumTwoPointers } from '../patterns/Two_Pointers/167-two-sum.js'
 
 interface BenchmarkResult {
     name: string
@@ -31,11 +28,7 @@ interface BenchmarkResult {
     opsPerSec: number
 }
 
-function runBenchmark(
-    name: string,
-    iterations: number,
-    fn: () => void
-): BenchmarkResult {
+function runBenchmark(name: string, iterations: number, fn: () => void): BenchmarkResult {
     // Warmup JIT compiler
     for (let i = 0; i < Math.min(1000, iterations / 10); i++) {
         fn()
@@ -64,20 +57,14 @@ export function runAllBenchmarks(): BenchmarkResult[] {
     const testNum = 0x7fffffff // 31 bits
     const bitIters = 1_000_000
     results.push(
-        runBenchmark('SWAR Popcount (Parallel ALU)', bitIters, () =>
-            hammingWeightBitHacks(testNum)
-        )
+        runBenchmark('SWAR Popcount (Parallel ALU)', bitIters, () => hammingWeightBitHacks(testNum))
     )
     results.push(
         runBenchmark('Brian Kernighan (n &= n - 1)', bitIters, () =>
             hammingWeightKernighan(testNum)
         )
     )
-    results.push(
-        runBenchmark('Bit Shift (n >>> 1)', bitIters, () =>
-            hammingWeightShift(testNum)
-        )
-    )
+    results.push(runBenchmark('Bit Shift (n >>> 1)', bitIters, () => hammingWeightShift(testNum)))
 
     // 2. Sliding Window (LC 3)
     console.log('\n[2] Longest Substring Without Repeating (50,000 iterations):')
@@ -89,9 +76,7 @@ export function runAllBenchmarks(): BenchmarkResult[] {
         )
     )
     results.push(
-        runBenchmark('Universal Map Jump', strIters, () =>
-            lengthOfLongestSubstringMap(sampleStr)
-        )
+        runBenchmark('Universal Map Jump', strIters, () => lengthOfLongestSubstringMap(sampleStr))
     )
     results.push(
         runBenchmark('Shrinkable Set Window', strIters, () =>
@@ -109,9 +94,7 @@ export function runAllBenchmarks(): BenchmarkResult[] {
         )
     )
     results.push(
-        runBenchmark('Dynamic Programming (O(N) Space)', trapIters, () =>
-            trapRainWaterDP(terrain)
-        )
+        runBenchmark('Dynamic Programming (O(N) Space)', trapIters, () => trapRainWaterDP(terrain))
     )
     results.push(
         runBenchmark('Monotonic Stack (Horizontal Layers)', trapIters, () =>

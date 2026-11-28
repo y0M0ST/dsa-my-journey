@@ -129,9 +129,7 @@ export function lengthOfLongestSubstring(s: string): number {
         }
     }
 
-    return isPureAscii
-        ? lengthOfLongestSubstringASCII(s)
-        : lengthOfLongestSubstringMap(s)
+    return isPureAscii ? lengthOfLongestSubstringASCII(s) : lengthOfLongestSubstringMap(s)
 }
 
 // Export alias hỗ trợ các file test hoặc template generator

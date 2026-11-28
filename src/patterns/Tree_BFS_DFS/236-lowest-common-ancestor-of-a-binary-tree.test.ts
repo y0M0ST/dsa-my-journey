@@ -1,9 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import {
-    TreeNode,
-    arrayToTree,
-    findNode,
-} from '../../data_structures/tree/TreeNode.js'
+import { TreeNode, arrayToTree, findNode } from '../../data_structures/tree/TreeNode.js'
 import {
     lowestCommonAncestor,
     lowestCommonAncestorPostOrder,
