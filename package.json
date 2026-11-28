@@ -8,6 +8,7 @@
         "test:watch": "vitest",
         "gen": "node src/scripts/generate-template.js",
         "typecheck": "tsc --noEmit",
+        "benchmark": "tsx src/scripts/benchmark-patterns.ts",
         "format": "prettier --write .",
         "format:check": "prettier --check ."
     },
